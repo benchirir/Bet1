@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <title>LUXE AVIATOR | ELITE CASINO HUB</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Nunito', system-ui, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0b0e14, #030507);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+      transition: filter 0.2s;
+    }
+
+    /* main hub container */
+    .hub {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    /* card style for each game */
+    .game-card {
+      background: rgba(10, 15, 22, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      overflow: hidden;
+      transition: all 0.2s;
+      box-shadow: 0 20px 35px -12px black;
+    }
+
+    .card-header {
+      background: #0f111ae0;
+      padding: 12px 18px;
+      border-bottom: 1px solid #d4af3740;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      color: #e7d9b8;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5e7b2, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .badge-premium {
+      background: #00000070;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #ffd966;
+      border: 1px solid gold;
+    }
+
+    /* game wrapper responsive */
+    .game-frame {
+      padding: 16px;
+    }
+
+    /* common canvas & controls */
+    canvas {
+      background: #0a0c14;
+      border-radius: 20px;
+      width: 100%;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    button, .chip, .bet-btn, .spin-btn, .wallet-btn {
+      cursor: pointer;
+      transition: 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* AViator mini styles */
+    .prediction-card {
+      background: #00000066;
+      border-radius: 28px;
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #00ffcc;
+      margin: 10px 0;
+      border-left: 4px solid gold;
+    }
+
+    .flex-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .gold-btn {
+      background: gold;
+      border: none;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 40px;
+      width: 100%;
+      color: #1a1a2a;
+    }
+
+    .wheel-micro {
+      max-width: 200px;
+      margin: 0 auto;
+    }
+
+    /* responsive columns */
+    .col {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    @media (max-width: 700px) {
+      .hub {
+        flex-direction: column;
+      }
+    }
+
+    .stat-grid {
+      display: flex;
+      justify-content: space-between;
+      background: #0a0f1a;
+      padding: 8px 12px;
+      border-radius: 20px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: #bcad90;
+    }
+    .leader-mock {
+      font-size: 10px;
+      padding: 4px;
+    }
+    .history-bubbles {
+      display: flex;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .num-chip {
+      background: #262626;
+      border-radius: 20px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="hub">
+  <!-- GAME 1 : LUXE AVIATOR AI (enhanced) -->
+  <div class="game-card col">
+    <div class="card-header">
+      <h2>✈️ LUXE AVIATOR AI</h2>
+      <div class="badge-premium">🔥 PREDICTION AI</div>
+    </div>
+    <div class="game-frame">
+      <div id="aviatorAuth" style="background:#0f111a; border-radius: 24px; padding: 15px; margin-bottom: 12px;">
+        <input id="aviUser" placeholder="Username" style="width:100%; padding:10px; margin:5px 0; border-radius: 30px; border:none; background:#1e1f2c; color:white;">
+        <input id="aviPass" type="password" placeholder="Password" style="width:100%; padding:10px; margin:5px 0; border-radius: 30px; background:#1e1f2c; color:white; border:none;">
+        <div class="flex-btns">
+          <button id="regBtn" style="background:#2a3a2a; color:white;">Register</button>
+          <button id="loginBtn" style="background:#d4af37; color:#111;">Login</button>
+        </div>
+      </div>
+      <div id="aviatorGameArea" style="display:none;">
+        <p id="welcomeMsg" style="color:#ffd966; margin-bottom: 8px;"></p>
+        <canvas id="aviCanvas" width="400" height="180" style="width:100%; height:auto; background:#0a0c14; border-radius: 20px;"></canvas>
+        <div class="prediction-card" id="aiPredictionDiv">🤖 AI Prediction: --</div>
+        <button id="startRoundBtn" class="gold-btn">🚀 START ROUND</button>
+        <div class="stat-grid">
+          <span>💎 MULTIPLIER</span>
+          <span id="liveMult" style="color:#ffcc44;">1.00x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME 2 : VELVET SPIN (roulette + wheel) MODULAR -->
+  <div class="game-card col">
+    <div class="card-header">
+      <h2>🎡 VELVET SPIN</h2>
+      <div class="badge-premium">PROVABLY FAIR</div>
+    </div>
+    <div class="game-frame">
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+        <div style="background:#111827; padding:4px 12px; border-radius: 20px;"><span style="color:gold;">💰 BAL</span> <strong id="velvetBalance">1000</strong></div>
+        <button id="velvetDepositBtn" style="background:#2e3a2e; border:none; padding:4px 12px; border-radius:30px; color:#ffd966;">💳 DEP</button>
+      </div>
+      <canvas id="wheelCanvas" width="220" height="220" style="width:100%; max-width:220px; margin:0 auto 12px; display:block; background:#07090f; border-radius: 50%;"></canvas>
+      <div style="text-align:center; margin:4px 0;" id="lastWinNum">🎯 last: --</div>
+      <div class="stat-grid" style="flex-wrap:wrap; gap:5px;">
+        <span>📊 HOT: <span id="hotNumbersSpan">17,32,5</span></span>
+        <span>🎲 GAMES: <span id="gamesCount">0</span></span>
+      </div>
+      <div style="display:flex; gap:4px; justify-content:center; margin:8px 0;">
+        <div class="chip" data-val="1" style="background:radial-gradient(circle at 30% 28%,#f0f0ff,#7a8db0); width:45px;height:45px;display:flex;align-items:center;justify-content:center;border-radius:50%;">1</div>
+        <div class="chip" data-val="5" style="background:radial-gradient(circle at 30% 28%,#ffdbdb,#b15252);">5</div>
+        <div class="chip" data-val="25" style="background:radial-gradient(circle at 30% 28%,#d0f0c0,#2f854f);">25</div>
+        <div class="chip" data-val="100" style="background:radial-gradient(circle at 30% 28%,#1f1f2e,#0e0e1a);">100</div>
+      </div>
+      <div id="rouletteBetPanel" style="display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:8px 0;">
+        <!-- dynamic numbers 0-36 will appear -->
+      </div>
+      <div class="flex-btns">
+        <button id="spinRouletteBtn" class="gold-btn" style="background:#d4af37;">🎲 SPIN</button>
+        <button id="clearBetsBtn" style="background:#374151; border-radius:30px; padding:8px;">CLEAR</button>
+      </div>
+      <div id="rouletteMsg" style="text-align:center; font-size:12px; color:#bcad90; margin-top:8px;">place your bets</div>
+    </div>
+  </div>
+
+  <!-- GAME 3 : AVIATOR PRO (dual slot + auto) -->
+  <div class="game-card col">
+    <div class="card-header">
+      <h2>⚡ AVIATOR PRO</h2>
+      <div class="badge-premium">DUAL BETS</div>
+    </div>
+    <div class="game-frame">
+      <div style="display:flex; justify-content:space-between;">
+        <div><span style="color:#9ca3af;">💰 BAL</span> <strong id="proBalance">10000</strong> <span style="font-size:11px;">KES</span></div>
+        <button id="switchAccPro" style="background:#1f2937; border:none; border-radius:20px; padding:3px 10px; font-size:11px;">🔁 DEMO</button>
+      </div>
+      <canvas id="proCanvas" width="400" height="180" style="width:100%; background:#0b0f17; border-radius: 20px; margin:12px 0;"></canvas>
+      <div id="proMultDisplay" style="text-align:center; font-size:28px; font-weight:800; color:#ffd966;">1.00x</div>
+      <div id="proStatus" style="text-align:center; font-size:12px; margin:4px 0;">⚡ WAITING</div>
+      <div class="flex-btns" style="gap:6px;">
+        <button id="betSlot0Btn" style="flex:1; background:#22c55e; border-radius: 30px; padding:10px;">BET SLOT 1</button>
+        <button id="betSlot1Btn" style="flex:1; background:#f59e0b; border-radius: 30px;">BET SLOT 2</button>
+      </div>
+      <div class="stat-grid" style="margin-top:12px;">
+        <span>🎯 AUTO CASHOUT</span>
+        <span><input type="number" id="autoMultPro" value="2.0" step="0.2" style="width:65px; background:#111; border:1px solid gold; border-radius: 12px; color:white; text-align:center;"></span>
+        <button id="toggleAutoPro" style="background:#2a3a2a; border:none; border-radius: 16px; padding:4px 8px;">⚙️ OFF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ========== 1) LUXE AVIATOR AI ==========
+    const authDiv = document.getElementById('aviatorAuth');
+    const gameDiv = document.getElementById('aviatorGameArea');
+    const welcomeSpan = document.getElementById('welcomeMsg');
+    const aviCanvas = document.getElementById('aviCanvas');
+    const ctxAvi = aviCanvas.getContext('2d');
+    let aviMult = 1, aviRunning = false, aviAnimFrame = null, aviCrashPoint = 1.5;
+    let aiPrediction = "Low (1.1x - 2x)";
+
+    function generateAIPrediction() {
+      let r = Math.random();
+      if (r < 0.5) aiPrediction = "📉 Low (1.1x - 2x)";
+      else if (r < 0.8) aiPrediction = "📈 Medium (2x - 5x)";
+      else aiPrediction = "💥 High (5x+)";
+      document.getElementById('aiPredictionDiv').innerHTML = `🤖 AI Prediction: ${aiPrediction}`;
+    }
+
+    function drawAviator(mult) {
+      if (!ctxAvi) return;
+      const w = aviCanvas.width = 400;
+      const h = aviCanvas.height = 180;
+      ctxAvi.clearRect(0, 0, w, h);
+      ctxAvi.beginPath();
+      ctxAvi.moveTo(20, h - 20);
+      let steps = Math.min(150, Math.floor(mult * 18));
+      for (let i = 0; i <= steps; i++) {
+        let x = 20 + (i / steps) * (w - 40);
+        let y = h - 20 - Math.pow(i / 12, 1.4) * 70;
+        if (i === 0) ctxAvi.moveTo(x, y);
+        else ctxAvi.lineTo(x, y);
+      }
+      ctxAvi.strokeStyle = "#ffcc44";
+      ctxAvi.lineWidth = 3;
+      ctxAvi.stroke();
+      ctxAvi.fillStyle = "#ffd966";
+      ctxAvi.font = "bold 16px 'Segoe UI'";
+      ctxAvi.fillText(`${mult.toFixed(2)}x`, w-70, 40);
+    }
+
+    function startAviatorRound() {
+      if (aviRunning) return;
+      aviMult = 1;
+      aviRunning = true;
+      aviCrashPoint = 1.2 + Math.random() * 8;  // dynamic crash
+      generateAIPrediction();
+      function update() {
+        if (!aviRunning) return;
+        aviMult += 0.023;
+        drawAviator(aviMult);
+        document.getElementById('liveMult').innerText = aviMult.toFixed(2) + "x";
+        if (aviMult >= aviCrashPoint) {
+          aviRunning = false;
+          cancelAnimationFrame(aviAnimFrame);
+          drawAviator(aviCrashPoint);
+          alert(`💥 CRASH at ${aviCrashPoint.toFixed(2)}x`);
+          return;
+        }
+        aviAnimFrame = requestAnimationFrame(update);
+      }
+      update();
+    }
+
+    // auth mock
+    document.getElementById('regBtn').onclick = () => {
+      let u = document.getElementById('aviUser').value, p = document.getElementById('aviPass').value;
+      if (u && p) { localStorage.setItem(`luxe_${u}`, p); alert("Registered!"); }
+      else alert("Fill fields");
+    };
+    document.getElementById('loginBtn').onclick = () => {
+      let u = document.getElementById('aviUser').value, p = document.getElementById('aviPass').value;
+      if (localStorage.getItem(`luxe_${u}`) === p) {
+        authDiv.style.display = 'none';
+        gameDiv.style.display = 'block';
+        welcomeSpan.innerText = `✈️ Welcome ${u}`;
+      } else alert("Invalid");
+    };
+    document.getElementById('startRoundBtn').onclick = startAviatorRound;
+    drawAviator(1);
+
+    // ========== 2) VELVET SPIN (roulette wheel) ==========
+    let velvetBalance = 1000;
+    let currentChip = 1;
+    let velvetBets = new Map(); // key: betId, value: amount
+    let wheelHistory = [17, 32, 5];
+    let hotMap = {17:1,32:1,5:1};
+    let gamesPlayed = 0;
+    const wheelNumbers = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+    const reds = new Set([32,19,21,25,34,27,36,30,23,5,16,1,14,9,18,7,12,3]);
+
+    function updateVelvetUI() {
+      document.getElementById('velvetBalance').innerText = velvetBalance;
+      document.getElementById('gamesCount').innerText = gamesPlayed;
+      let hotArr = Object.entries(hotMap).sort((a,b)=>b[1]-a[1]).slice(0,3).map(v=>v[0]);
+      document.getElementById('hotNumbersSpan').innerText = hotArr.join(',');
+    }
+
+    function drawWheel(selectedNum = null) {
+      const canvas = document.getElementById('wheelCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = 220, h = canvas.height = 220;
+      const centerX = 110, centerY = 110, radius = 90;
+      const angleStep = (Math.PI * 2) / wheelNumbers.length;
+      for (let i = 0; i < wheelNumbers.length; i++) {
+        const num = wheelNumbers[i];
+        const start = i * angleStep;
+        const end = start + angleStep;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, start, end);
+        ctx.fillStyle = num === 0 ? '#1f6e3f' : (reds.has(num) ? '#b32424' : '#262626');
+        ctx.fill();
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(start + angleStep/2);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px "Segoe UI"';
+        ctx.fillText(num, radius * 0.68, 5);
+        ctx.restore();
+      }
+      if (selectedNum !== null) {
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 30, 0, Math.PI*2);
+        ctx.fillStyle = '#d4af37';
+        ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.font = 'bold 16px monospace';
+        ctx.fillText(selectedNum, centerX-10, centerY+6);
+      } else {
+        ctx.beginPath(); ctx.arc(centerX, centerY, 28, 0, Math.PI*2); ctx.fillStyle = '#3f321e'; ctx.fill();
+      }
+    }
+
+    function spinVelvet() {
+      if (velvetBets.size === 0) { document.getElementById('rouletteMsg').innerText = "❗ place a bet first!"; return; }
+      let totalBet = 0;
+      for (let amt of velvetBets.values()) totalBet += amt;
+      if (totalBet > velvetBalance) { document.getElementById('rouletteMsg').innerText = "Insufficient balance"; return; }
+      velvetBalance -= totalBet;
+      let rand = Math.floor(Math.random() * wheelNumbers.length);
+      let result = wheelNumbers[rand];
+      let color = result === 0 ? 'green' : (reds.has(result) ? 'red' : 'black');
+      let winnings = 0;
+      for (let [key, amount] of velvetBets.entries()) {
+        if (key === `straight_${result}`) winnings += amount * 35;
+        else if (key === 'red' && color === 'red') winnings += amount * 1;
+        else if (key === 'black' && color === 'black') winnings += amount * 1;
+        else if (key === 'even' && result !== 0 && result % 2 === 0) winnings += amount * 1;
+        else if (key === 'odd' && result !== 0 && result % 2 !== 0) winnings += amount * 1;
+        else if (key === '1to18' && result >=1 && result <=18) winnings += amount * 1;
+        else if (key === '19to36' && result >=19 && result <=36) winnings += amount * 1;
+        else if (key === '1st12' && result>=1 && result<=12) winnings += amount * 2;
+        else if (key === '2nd12' && result>=13 && result<=24) winnings += amount * 2;
+        else if (key === '3rd12' && result>=25 && result<=36) winnings += amount * 2;
+      }
+      velvetBalance += winnings;
+      gamesPlayed++;
+      wheelHistory.unshift(result);
+      if (wheelHistory.length > 8) wheelHistory.pop();
+      hotMap[result] = (hotMap[result] || 0) + 1;
+      updateVelvetUI();
+      drawWheel(result);
+      document.getElementById('lastWinNum').innerHTML = `🎲 last: ${result} (${color})`;
+      document.getElementById('rouletteMsg').innerHTML = winnings > 0 ? `🎉 WIN +${winnings}` : `😞 LOST`;
+      velvetBets.clear();
+      highlightActiveBets();
+      setTimeout(() => drawWheel(), 1500);
+    }
+
+    function placeVelvetBet(betId, amount) {
+      if (amount > velvetBalance) { document.getElementById('rouletteMsg').innerText = "balance low"; return false; }
+      velvetBets.set(betId, (velvetBets.get(betId) || 0) + amount);
+      velvetBalance -= amount;
+      updateVelvetUI();
+      document.getElementById('rouletteMsg').innerText = `placed ${amount} on ${betId}`;
+      return true;
+    }
+    function highlightActiveBets() { /* visual stub */ }
+
+    function buildRoulettePanel() {
+      const container = document.getElementById('rouletteBetPanel');
+      container.innerHTML = '';
+      for (let i = 0; i <= 36; i++) {
+        let btn = document.createElement('button');
+        btn.innerText = i;
+        btn.style.background = i===0? '#1f6e3f': (reds.has(i)? '#b32424':'#2a2a2a');
+        btn.style.border = 'none';
+        btn.style.borderRadius = '30px';
+        btn.style.padding = '5px 10px';
+        btn.style.margin = '2px';
+        btn.style.color = 'white';
+        btn.style.fontWeight = 'bold';
+        btn.onclick = () => { placeVelvetBet(`straight_${i}`, currentChip); };
+        container.appendChild(btn);
+      }
+      const extra = ['red','black','even','odd','1to18','19to36','1st12','2nd12','3rd12'];
+      extra.forEach(e => {
+        let btn = document.createElement('button');
+        btn.innerText = e;
+        btn.style.background = '#374151';
+        btn.style.borderRadius = '30px';
+        btn.style.padding = '5px 8px';
+        btn.style.fontSize = '9px';
+        btn.onclick = () => { placeVelvetBet(e, currentChip); };
+        container.appendChild(btn);
+      });
+    }
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        currentChip = parseInt(this.getAttribute('data-val')) || 1;
+        document.querySelectorAll('.chip').forEach(c => c.style.opacity = '0.6');
+        this.style.opacity = '1';
+      });
+    });
+    document.getElementById('spinRouletteBtn').onclick = spinVelvet;
+    document.getElementById('clearBetsBtn').onclick = () => { velvetBets.clear(); document.getElementById('rouletteMsg').innerText = "bets cleared"; };
+    document.getElementById('velvetDepositBtn').onclick = () => { velvetBalance += 200; updateVelvetUI(); alert("+200 demo deposit"); };
+    buildRoulettePanel();
+    drawWheel();
+    updateVelvetUI();
+
+    // ========== 3) AVIATOR PRO (Dual slot + realtime flight) ==========
+    let proBalance = 10000;
+    let isRealAccount = false;
+    let proMult = 1.0;
+    let proPhase = 'waiting'; // waiting, flying, crashed
+    let proCrashPoint = 2.2;
+    let proAnimation = null;
+    let slotBets = [0, 0]; // slot0, slot1 amounts
+    let slotCashed = [false, false];
+    let autoCashoutEnabledPro = false;
+    let autoTarget = 2.0;
+    const proCanvas = document.getElementById('proCanvas');
+    const proCtx = proCanvas.getContext('2d');
+    let startTime = 0;
+
+    function resizeProCanvas() {
+      proCanvas.width = proCanvas.clientWidth;
+      proCanvas.height = 180;
+    }
+    function drawProGraph(mult) {
+      if (!proCtx) return;
+      const w = proCanvas.width = proCanvas.clientWidth || 400;
+      const h = 180;
+      proCtx.clearRect(0, 0, w, h);
+      proCtx.fillStyle = "#0b0f17";
+      proCtx.fillRect(0,0,w,h);
+      let points = [];
+      for (let i=0; i<=90; i++) {
+        let t = i / 90;
+        let x = 20 + t * (w-40);
+        let curveMult = 1 + Math.pow(t * (proCrashPoint-1), 1.2);
+        let y = h-30 - (Math.min(curveMult, proCrashPoint) / proCrashPoint) * (h-50);
+        points.push({x,y});
+      }
+      proCtx.beginPath();
+      points.forEach((p,idx) => idx===0 ? proCtx.moveTo(p.x,p.y) : proCtx.lineTo(p.x,p.y));
+      proCtx.strokeStyle = "#ffcc44";
+      proCtx.lineWidth = 2.8;
+      proCtx.stroke();
+      proCtx.fillStyle = "#facc15";
+      proCtx.font = "bold 20px monospace";
+      proCtx.fillText(mult.toFixed(2)+"x", w-70, 40);
+    }
+    function updateProUI() {
+      document.getElementById('proBalance').innerText = proBalance.toFixed(0);
+      document.getElementById('proMultDisplay').innerHTML = proMult.toFixed(2)+"x";
+    }
+    function cashoutPro(slotIdx) {
+      if (proPhase !== 'flying') return;
+      if (slotCashed[slotIdx]) return;
+      let betAmount = slotBets[slotIdx];
+      if (betAmount <= 0) return;
+      let win = betAmount * proMult;
+      proBalance += win;
+      slotCashed[slotIdx] = true;
+      updateProUI();
+      document.getElementById('proStatus').innerHTML = `✅ Slot ${slotIdx+1} cashed ${win.toFixed(0)} KES`;
+      // optional effect
+    }
+    function startProRound() {
+      if (proPhase === 'flying') return;
+      let activeBet = false;
+      for (let i=0;i<2;i++) if (slotBets[i] > 0 && !slotCashed[i]) activeBet = true;
+      if (!activeBet) { document.getElementById('proStatus').innerHTML = "❌ no active bet"; return; }
+      let totalSpend = slotBets[0] + slotBets[1];
+      if (totalSpend > proBalance) { document.getElementById('proStatus').innerHTML = "insufficient balance"; return; }
+      proBalance -= totalSpend;
+      updateProUI();
+      proMult = 1.0;
+      proPhase = 'flying';
+      proCrashPoint = isRealAccount ? 1.7 + Math.random() * 4.8 : 1.9 + Math.random() * 6.2;
+      startTime = performance.now();
+      slotCashed = [false, false];
+      function flightLoop(now) {
+        if (proPhase !== 'flying') return;
+        let elapsed = (now - startTime) / 1000;
+        proMult = Math.min(1 + Math.pow(elapsed * 1.3, 1.4), proCrashPoint + 0.5);
+        if (proMult >= proCrashPoint) {
+          proPhase = 'crashed';
+          document.getElementById('proStatus').innerHTML = `💥 CRASH at ${proCrashPoint.toFixed(2)}x`;
+          updateProUI();
+          drawProGraph(proCrashPoint);
+          cancelAnimationFrame(proAnimation);
+          setTimeout(() => { proPhase = 'waiting'; drawProGraph(1); document.getElementById('proStatus').innerHTML = "⚡ Place bets & START"; }, 2500);
+          return;
+        }
+        // auto cashout check
+        if (autoCashoutEnabledPro && proMult >= autoTarget) {
+          for (let i=0;i<2;i++) if (slotBets[i] > 0 && !slotCashed[i]) cashoutPro(i);
+        }
+        drawProGraph(proMult);
+        updateProUI();
+        proAnimation = requestAnimationFrame(flightLoop);
+      }
+      proAnimation = requestAnimationFrame(flightLoop);
+    }
+    function setProBet(slotIdx) {
+      if (proPhase !== 'waiting') { document.getElementById('proStatus').innerHTML = "wait for next round"; return; }
+      let amount = 100; // default bet
+      if (amount > proBalance) return;
+      slotBets[slotIdx] = amount;
+      document.getElementById('proStatus').innerHTML = `💰 Slot ${slotIdx+1} bet ${amount} KES`;
+    }
+    document.getElementById('betSlot0Btn').onclick = () => setProBet(0);
+    document.getElementById('betSlot1Btn').onclick = () => setProBet(1);
+    document.getElementById('toggleAutoPro').onclick = () => {
+      autoCashoutEnabledPro = !autoCashoutEnabledPro;
+      document.getElementById('toggleAutoPro').innerHTML = autoCashoutEnabledPro ? "✅ AUTO ON" : "⚙️ OFF";
+      document.getElementById('toggleAutoPro').style.background = autoCashoutEnabledPro ? "#4caf50" : "#2a3a2a";
+    };
+    document.getElementById('autoMultPro').addEventListener('change', (e) => { autoTarget = parseFloat(e.target.value) || 2.0; });
+    document.getElementById('switchAccPro').onclick = () => {
+      isRealAccount = !isRealAccount;
+      proBalance = isRealAccount ? 2500 : 10000;
+      document.getElementById('switchAccPro').innerText = isRealAccount ? "🎰 REAL" : "🎮 DEMO";
+      updateProUI();
+    };
+    // start round via extra trigger: also pro start, also allow start manually
+    const startProBtn = document.createElement('button');
+    startProBtn.innerText = "✈️ START PRO ROUND";
+    startProBtn.style.background = "#d4af37";
+    startProBtn.style.borderRadius = "30px";
+    startProBtn.style.padding = "8px";
+    startProBtn.style.width = "100%";
+    startProBtn.style.marginTop = "8px";
+    startProBtn.onclick = startProRound;
+    document.querySelector('#aviatorPro .game-frame').appendChild(startProBtn);
+    resizeProCanvas(); drawProGraph(1);
+
+    // fix integration
+    setInterval(() => {
+      if (proPhase === 'waiting') drawProGraph(1);
+    }, 200);
+    window.addEventListener('resize', () => { resizeProCanvas(); drawProGraph(proMult); });
+  })();
+</script>
+</body>
+</html>
